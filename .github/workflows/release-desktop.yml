@@ -29,7 +29,8 @@ jobs:
       bump: ${{ inputs.bump }}
       emergency: ${{ inputs.emergency }}
       node-version: "22"                              # 网页版构建（Vite）与 JavaScriptCore 核心打包
-      runner: macos-26                                # 原生 App：SDK 要与用户在用的 macOS 同代，否则按旧外观运行
+      runner: home-1-macos                            # 优先使用自托管构建机（离线自动回退）
+      fallback-runner: macos-26                                # 原生 App：SDK 要与用户在用的 macOS 同代，否则按旧外观运行
       sign: true                                      # Developer ID 签名 + 公证；production 环境要 MACOS_CERT_P12_BASE64、
                                                       # MACOS_CERT_P12_PASSWORD、NOTARY_KEY_P8_BASE64、NOTARY_KEY_ID、NOTARY_ISSUER_ID
     secrets: inherit
